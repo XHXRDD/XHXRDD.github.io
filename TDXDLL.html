@@ -1,49 +1,20 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>通达信DLL接入 · 摩尔缠论</title>
+    <meta name="description" content="通达信DLL接入教程：下载 MCC.zip，把 MCClient.dll 放入 T0002\dlls，导入 MCC.tn6 并绑定 1 号 DLL，即可在主图显示 F30 线段。">
+    <link rel="canonical" href="https://zettathings.top/TDXDLL.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="摩尔缠论">
+    <meta property="og:title" content="通达信DLL接入 · 摩尔缠论">
+    <meta property="og:description" content="通达信DLL接入教程：下载 MCC.zip，把 MCClient.dll 放入 T0002\dlls，导入 MCC.tn6 并绑定 1 号 DLL，即可在主图显示 F30 线段。">
+    <meta property="og:image" content="https://zettathings.top/img/tdxdllfull/01.jpg">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="assets/site.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background: #0f0f1a;
-            font-family: 'Segoe UI', Roboto, 'PingFang SC', sans-serif;
-            color: #eef2ff;
-            line-height: 1.5;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-        .navbar {
-            background: rgba(18, 18, 28, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(66, 153, 225, 0.3);
-            padding: 0.5rem 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.8rem;
-        }
-        .logo-area h1 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            background: linear-gradient(135deg, #c084fc, #3b82f6);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-        .logo-area p { font-size: 0.65rem; color: #8b9bcf; }
-        .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-        .nav-links a {
-            color: #cbd5ff;
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 500;
-            transition: 0.2s;
-        }
-        .nav-links a:hover, .nav-links a.active { color: #60a5fa; }
+        /* 公共样式见 assets/site.css：重置、body 骨架、导航栏、页脚 */
         .container {
             max-width: 900px;
             margin: 2rem auto;
@@ -111,21 +82,9 @@
     </style>
 </head>
 <body>
-    <div class="navbar">
-        <div class="logo-area">
-            <h1>📈 摩尔缠论 · 摩尔缠论 · F30线段 + 日线线段 + 走势分类中枢 + 终完美中枢</h1>
-            <p>F30线段 | 日线中枢</p>
-        </div>
-        <div class="nav-links">
-            <a href="index.html">📊 线段+中枢</a>
-            <a href="TDXDLLFull.html">🧩 通达信DLL完全体</a>
-            <a href="meclyksp.html">📺 原课程视频</a>
-            <a href="goodsites.html">⭐ 推荐站点</a>
-            <a href="whattodo.html">📌 进阶路线</a>
-        </div>
-    </div>
+    <script src="assets/site-nav.js"></script>
 
-    <div class="container">
+    <div class="container" id="main-content">
         <div class="card">
             <h2>🔧 通达信DLL辅助工具</h2>
             <p>由于网页版K线数据源稳定性不可控，我们提供了通达信软件专用DLL，可稳定显示本站计算的30分钟线段。</p>
@@ -148,7 +107,7 @@
         </div>
     </div>
 
-    <div style="text-align: center; font-size: 0.7rem; color: #6b7280; padding: 1rem; border-top: 1px solid #222;">
+    <div class="site-footer">
         摩尔缠论辅助工具 | 通达信DLL版
     </div>
 </body>

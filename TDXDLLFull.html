@@ -1,49 +1,21 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>通达信DLL完全体 · 摩尔缠论</title>
+    <meta name="description" content="摩尔缠论通达信完全体：主图指标 + DLL + 可引用指标 + 选股，支持 F30/日线线段、走势分类中枢、终完美中枢与回测示例。">
+    <link rel="canonical" href="https://zettathings.top/TDXDLLFull.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="摩尔缠论">
+    <meta property="og:title" content="通达信DLL完全体 · 摩尔缠论">
+    <meta property="og:description" content="摩尔缠论通达信完全体：主图指标 + DLL + 可引用指标 + 选股，支持 F30/日线线段、走势分类中枢、终完美中枢与回测示例。">
+    <meta property="og:image" content="https://zettathings.top/img/tdxdllfull/01.jpg">
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="assets/site.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background: #0f0f1a;
-            font-family: 'Segoe UI', Roboto, 'PingFang SC', sans-serif;
-            color: #eef2ff;
-            line-height: 1.7;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-        .navbar {
-            background: rgba(18, 18, 28, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(66, 153, 225, 0.3);
-            padding: 0.5rem 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.8rem;
-        }
-        .logo-area h1 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            background: linear-gradient(135deg, #c084fc, #3b82f6);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-        .logo-area p { font-size: 0.65rem; color: #8b9bcf; }
-        .nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-        .nav-links a {
-            color: #cbd5ff;
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 500;
-            transition: 0.2s;
-        }
-        .nav-links a:hover, .nav-links a.active { color: #60a5fa; }
+        /* 公共样式见 assets/site.css：重置、body 骨架、导航栏、页脚 */
+        body { line-height: 1.7; }
         .container {
             max-width: 900px;
             margin: 2rem auto;
@@ -169,25 +141,24 @@
             h2 { font-size: 1.3rem; }
         }
     </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "通达信DLL完全体：摩尔缠论自动标注工具",
+      "description": "通达信 DLL 完全体的功能说明、每日复盘涨停股与自编选股公式的使用方法、回踩 MA34 波峰回测结果，以及 MooreCL.dll 的安装与公式导入步骤。",
+      "image": "https://zettathings.top/img/tdxdllfull/01.jpg",
+      "mainEntityOfPage": "https://zettathings.top/TDXDLLFull.html",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-22"
+    }
+    </script>
 </head>
 <body>
-    <div class="navbar">
-        <div class="logo-area">
-            <h1>📈 摩尔缠论 · F30线段 + 日线线段 + 走势分类中枢 + 终完美中枢</h1>
-            <p>F30线段 | 日线中枢</p>
-        </div>
-        <div class="nav-links">
-            <a href="index.html">📊 线段+中枢</a>
-            <a href="TDXDLL.html">🔧 通达信DLL访问网站</a>
-            <a href="TDXDLLFull.html" class="active">🧩 通达信DLL完全体</a>
-            <a href="TDXExtraLink.html">🔗 外部链接</a>
-            <a href="meclyksp.html">📺 原课程视频</a>
-            <a href="goodsites.html">⭐ 推荐站点</a>
-            <a href="whattodo.html">📌 进阶路线</a>
-        </div>
-    </div>
+    <script src="assets/site-nav.js"></script>
 
-    <div class="container">
+    <div class="container" id="main-content">
         <div class="card">
             <h2>🧩 摩尔缠论指标（通达信主图 + DLL + 引用指标 + 选股）</h2>
             <div class="meta">作者：ZettaThings · 编辑于 2026-08-26 · 原文 9 人赞同</div>
@@ -211,27 +182,27 @@
             </ul>
 
             <figure>
-                <img src="img/tdxdllfull/01.jpg" alt="日线图" loading="lazy">
+                <img src="img/tdxdllfull/01.webp" alt="日线图" width="1440" height="802" fetchpriority="high" decoding="async">
                 <figcaption>日线图</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/02.jpg" alt="30分钟图" loading="lazy">
+                <img src="img/tdxdllfull/02.webp" alt="30分钟图" width="1440" height="802" loading="lazy" decoding="async">
                 <figcaption>30 分钟图</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/03.jpg" alt="10分钟图" loading="lazy">
+                <img src="img/tdxdllfull/03.webp" alt="10分钟图" width="1440" height="802" loading="lazy" decoding="async">
                 <figcaption>10 分钟图</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/04.jpg" alt="5分钟图" loading="lazy">
+                <img src="img/tdxdllfull/04.webp" alt="5分钟图" width="1440" height="801" loading="lazy" decoding="async">
                 <figcaption>5 分钟图</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/05.jpg" alt="1分钟图" loading="lazy">
+                <img src="img/tdxdllfull/05.webp" alt="1分钟图" width="1440" height="804" loading="lazy" decoding="async">
                 <figcaption>1 分钟图</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/06.jpg" alt="摩尔缠论主图指标" loading="lazy">
+                <img src="img/tdxdllfull/06.webp" alt="摩尔缠论主图指标" width="1440" height="876" loading="lazy" decoding="async">
                 <figcaption>摩尔缠论主图指标</figcaption>
             </figure>
 
@@ -242,28 +213,28 @@
             <p><strong>自编选股公式</strong></p>
             <p>根据课程中所讲的各种买点——防守买一、防守买二、进攻买一、进攻买二、进攻买三、三段终完美、大中枢上的小中枢等等，也可以是自己总结的买点；用 DLL 输出指标灵活编写自己中意的选股公式。</p>
             <figure>
-                <img src="img/tdxdllfull/07.jpg" alt="用此公式可以灵活引用DLL的各种输出" loading="lazy">
+                <img src="img/tdxdllfull/07.webp" alt="用此公式可以灵活引用DLL的各种输出" width="1440" height="937" loading="lazy" decoding="async">
                 <figcaption>用此公式可以灵活引用 DLL 的各种输出</figcaption>
             </figure>
 
             <h3>3. 回测结果</h3>
             <p>为了说明此指标的可用性，简单地写了一个选股公式 ——「回踩 MA34 波峰」，大致逻辑就是 F30 级别线段三段“上下上”的第三段 + 回踩 MA34 波峰。</p>
             <figure>
-                <img src="img/tdxdllfull/08.jpg" alt="回踩MA34波峰选股" loading="lazy">
+                <img src="img/tdxdllfull/08.webp" alt="回踩MA34波峰选股" width="1440" height="1011" loading="lazy" decoding="async">
                 <figcaption>回踩 MA34 波峰选股</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/09.jpg" alt="选股信号" loading="lazy">
+                <img src="img/tdxdllfull/09.webp" alt="选股信号" width="1440" height="884" loading="lazy" decoding="async">
                 <figcaption>选股信号</figcaption>
             </figure>
             <p>基于通达信量化平台 + VS Code + Copilot 快速地手搓了一个量化框架：</p>
             <figure>
-                <img src="img/tdxdllfull/10.jpg" alt="量化框架" loading="lazy">
+                <img src="img/tdxdllfull/10.webp" alt="量化框架" width="1440" height="789" loading="lazy" decoding="async">
                 <figcaption>基于通达信量化平台 + VS Code + Copilot 搭建的量化框架</figcaption>
             </figure>
             <p>并做了个非常简单的回测，结果如下：</p>
             <figure>
-                <img src="img/tdxdllfull/11.jpg" alt="回测结果" loading="lazy">
+                <img src="img/tdxdllfull/11.webp" alt="回测结果" width="1440" height="810" loading="lazy" decoding="async">
                 <figcaption>回测结果</figcaption>
             </figure>
 
@@ -274,11 +245,11 @@
                 <li>导入公式文件 <code>MOORECLZT.TN6</code>（原文图示为 <code>MECLZTZB.tn6</code>），主图指标选择导入的公式 <code>MECLZTZB</code>，即可在 K 线主图上显示线段与中枢。</li>
             </ol>
             <figure>
-                <img src="img/tdxdllfull/12.jpg" alt="绑定MooreCL.dll到3号DLL" loading="lazy">
+                <img src="img/tdxdllfull/12.webp" alt="绑定MooreCL.dll到3号DLL" width="635" height="419" loading="lazy" decoding="async">
                 <figcaption>绑定 MooreCL.dll 到 3 号 DLL</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/13.jpg" alt="导入公式MECLZTZB.tn6" loading="lazy">
+                <img src="img/tdxdllfull/13.webp" alt="导入公式MECLZTZB.tn6" width="736" height="1001" loading="lazy" decoding="async">
                 <figcaption>导入公式 MECLZTZB.tn6</figcaption>
             </figure>
 
@@ -297,7 +268,7 @@
         </div>
     </div>
 
-    <div style="text-align: center; font-size: 0.7rem; color: #6b7280; padding: 1rem; border-top: 1px solid #222;">
+    <div class="site-footer">
         摩尔缠论辅助工具 | 通达信DLL完全体版
     </div>
 </body>

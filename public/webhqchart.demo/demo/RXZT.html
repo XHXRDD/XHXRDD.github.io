@@ -227,7 +227,16 @@
 
         var klineDataRendered = false;
         var klineRequestId = Number(new URLSearchParams(window.location.search).get('requestId') || 0);
-        var klineParentOrigin = document.referrer ? new URL(document.referrer).origin : window.location.origin;
+        // 父页面可能来自 file://（origin 为 "null"，无法作为 targetOrigin），此时回退为 '*'
+        var klineParentOrigin = '*';
+        if (document.referrer) {
+            try {
+                var refOrigin = new URL(document.referrer).origin;
+                if (refOrigin && refOrigin !== 'null') klineParentOrigin = refOrigin;
+            } catch (e) {
+                klineParentOrigin = '*';
+            }
+        }
 
         function notifyParentKlineRendered() {
             if (window.parent === window) return;
