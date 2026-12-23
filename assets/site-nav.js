@@ -26,7 +26,7 @@
   var links = document.createElement('div');
   links.className = 'nav-links';
   links.setAttribute('aria-label', '页面导航');
-  items.forEach(function (item) {
+  items.forEach(function (item, index) {
     var isCurrent = item.href.toLowerCase() === current;
     var a = document.createElement('a');
     a.href = item.href;
@@ -34,10 +34,24 @@
     var cls = [];
     if (item.isNew) cls.push('nav-new');
     if (isCurrent) cls.push('active');
+    if (index >= 3) cls.push('nav-extra');
     if (cls.length) a.className = cls.join(' ');
     if (isCurrent) a.setAttribute('aria-current', 'page');
     links.appendChild(a);
   });
+
+  // 移动端折叠：第 4 项起收进「更多」
+  var moreBtn = document.createElement('button');
+  moreBtn.type = 'button';
+  moreBtn.className = 'nav-more';
+  moreBtn.textContent = '更多 ▾';
+  moreBtn.setAttribute('aria-expanded', 'false');
+  moreBtn.addEventListener('click', function () {
+    var expanded = links.classList.toggle('nav-expanded');
+    moreBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    moreBtn.textContent = expanded ? '收起 ▴' : '更多 ▾';
+  });
+  links.appendChild(moreBtn);
   nav.appendChild(links);
 
   function insertNav() {
@@ -54,5 +68,12 @@
     insertNav();
   } else {
     document.addEventListener('DOMContentLoaded', insertNav);
+  }
+
+  // 注册 Service Worker（离线/弱网可用；file:// 下不支持，自动跳过）
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
+    });
   }
 })();

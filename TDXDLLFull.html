@@ -140,6 +140,20 @@
             .card { padding: 1.2rem; }
             h2 { font-size: 1.3rem; }
         }
+        .toc {
+            margin: 1rem 0 1.4rem;
+            padding: 0.85rem 1rem;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid #2d3a5e;
+            border-radius: 0.8rem;
+            font-size: 0.82rem;
+        }
+        .toc-title { font-weight: 600; color: #93c5fd; margin-bottom: 0.45rem; }
+        .toc ol { list-style: none; padding-left: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; }
+        .toc a { color: #cbd5ff; text-decoration: none; }
+        .toc a:hover { color: #60a5fa; text-decoration: underline; }
+        h3[id] { scroll-margin-top: 90px; }
+        figure picture { display: block; }
     </style>
     <script type="application/ld+json">
     {
@@ -154,6 +168,8 @@
       "dateModified": "2026-12-22"
     }
     </script>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f0f1a">
 </head>
 <body>
     <script src="assets/site-nav.js"></script>
@@ -162,6 +178,15 @@
         <div class="card">
             <h2>🧩 摩尔缠论指标（通达信主图 + DLL + 引用指标 + 选股）</h2>
             <div class="meta">作者：ZettaThings · 编辑于 2026-08-26 · 原文 9 人赞同</div>
+            <nav class="toc" aria-label="文章目录">
+                <div class="toc-title">📑 目录</div>
+                <ol>
+                    <li><a href="#sec-features">1. 主要的指标 / 功能</a></li>
+                    <li><a href="#sec-usage">2. 使用方法</a></li>
+                    <li><a href="#sec-backtest">3. 回测结果</a></li>
+                    <li><a href="#sec-install">4. 如何安装</a></li>
+                </ol>
+            </nav>
 
             <p>缠论最大的痛是什么？是画笔、画线段、画中枢的主观性太强；同一只股票，10 个人能画出 10 种结构。</p>
             <p>摩尔缠论通过引入均线机制规范化了线段、中枢、级别的定义，相对统一地解决了这个“千人千缠”的痛点。作者在学习摩尔缠论的过程中，为了方便自己学习之用，也为了方便与同道交流，开发了<a href="index.html" style="color:#60a5fa;">摩尔缠论网页版</a>。但由于是免费网站，所以在性能、稳定性、使用体验等很多方面差强人意。</p>
@@ -169,7 +194,7 @@
             <p>经过长时间的不懈努力，终于实现了通达信版本的摩尔缠论指标：包括 <strong>DLL 函数</strong>、<strong>通达信主图指标</strong>、<strong>可被引用的通达信指标公式</strong>（用户可以基于此公式开发符合自己交易模式的选股公式）。经过反复调试，目前这套工具已经稳定运行了一段时间。</p>
             <p>这里不吹嘘指标如何玄乎能让你暴富，只分享三点：这套工具解决了哪些手动画线解决不了的难题、怎么用在我的交易流程里，以及一个简单选股公式的真实回测数据。</p>
 
-            <h3>1. 主要的指标 / 功能</h3>
+            <h3 id="sec-features">1. 主要的指标 / 功能</h3>
             <p>图例颜色方案延续了网页版的一贯风格：</p>
             <ul class="features">
                 <li style="--dot:#facc15;">F30 级别线段（黄色）</li>
@@ -182,74 +207,74 @@
             </ul>
 
             <figure>
-                <img src="img/tdxdllfull/01.webp" alt="日线图" width="1440" height="802" fetchpriority="high" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/01.avif"><img src="img/tdxdllfull/01.webp" alt="日线图" width="1440" height="802" fetchpriority="high" decoding="async"></picture>
                 <figcaption>日线图</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/02.webp" alt="30分钟图" width="1440" height="802" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/02.avif"><img src="img/tdxdllfull/02.webp" alt="30分钟图" width="1440" height="802" loading="lazy" decoding="async"></picture>
                 <figcaption>30 分钟图</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/03.webp" alt="10分钟图" width="1440" height="802" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/03.avif"><img src="img/tdxdllfull/03.webp" alt="10分钟图" width="1440" height="802" loading="lazy" decoding="async"></picture>
                 <figcaption>10 分钟图</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/04.webp" alt="5分钟图" width="1440" height="801" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/04.avif"><img src="img/tdxdllfull/04.webp" alt="5分钟图" width="1440" height="801" loading="lazy" decoding="async"></picture>
                 <figcaption>5 分钟图</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/05.webp" alt="1分钟图" width="1440" height="804" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/05.avif"><img src="img/tdxdllfull/05.webp" alt="1分钟图" width="1440" height="804" loading="lazy" decoding="async"></picture>
                 <figcaption>1 分钟图</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/06.webp" alt="摩尔缠论主图指标" width="1440" height="876" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/06.avif"><img src="img/tdxdllfull/06.webp" alt="摩尔缠论主图指标" width="1440" height="876" loading="lazy" decoding="async"></picture>
                 <figcaption>摩尔缠论主图指标</figcaption>
             </figure>
 
-            <h3>2. 使用方法</h3>
+            <h3 id="sec-usage">2. 使用方法</h3>
             <p><strong>每日复盘涨停股</strong></p>
             <p>每日收盘后，快速复盘当日涨停的股票，把有结构的票加入自己的股票池并持续跟踪，直到结构破坏或者已出现卖点；当小级别买点出现后，综合考虑大盘择时以及资金核心驱动等情况，以决定是否开仓。</p>
 
             <p><strong>自编选股公式</strong></p>
             <p>根据课程中所讲的各种买点——防守买一、防守买二、进攻买一、进攻买二、进攻买三、三段终完美、大中枢上的小中枢等等，也可以是自己总结的买点；用 DLL 输出指标灵活编写自己中意的选股公式。</p>
             <figure>
-                <img src="img/tdxdllfull/07.webp" alt="用此公式可以灵活引用DLL的各种输出" width="1440" height="937" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/07.avif"><img src="img/tdxdllfull/07.webp" alt="用此公式可以灵活引用DLL的各种输出" width="1440" height="937" loading="lazy" decoding="async"></picture>
                 <figcaption>用此公式可以灵活引用 DLL 的各种输出</figcaption>
             </figure>
 
-            <h3>3. 回测结果</h3>
+            <h3 id="sec-backtest">3. 回测结果</h3>
             <p>为了说明此指标的可用性，简单地写了一个选股公式 ——「回踩 MA34 波峰」，大致逻辑就是 F30 级别线段三段“上下上”的第三段 + 回踩 MA34 波峰。</p>
             <figure>
-                <img src="img/tdxdllfull/08.webp" alt="回踩MA34波峰选股" width="1440" height="1011" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/08.avif"><img src="img/tdxdllfull/08.webp" alt="回踩MA34波峰选股" width="1440" height="1011" loading="lazy" decoding="async"></picture>
                 <figcaption>回踩 MA34 波峰选股</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/09.webp" alt="选股信号" width="1440" height="884" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/09.avif"><img src="img/tdxdllfull/09.webp" alt="选股信号" width="1440" height="884" loading="lazy" decoding="async"></picture>
                 <figcaption>选股信号</figcaption>
             </figure>
             <p>基于通达信量化平台 + VS Code + Copilot 快速地手搓了一个量化框架：</p>
             <figure>
-                <img src="img/tdxdllfull/10.webp" alt="量化框架" width="1440" height="789" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/10.avif"><img src="img/tdxdllfull/10.webp" alt="量化框架" width="1440" height="789" loading="lazy" decoding="async"></picture>
                 <figcaption>基于通达信量化平台 + VS Code + Copilot 搭建的量化框架</figcaption>
             </figure>
             <p>并做了个非常简单的回测，结果如下：</p>
             <figure>
-                <img src="img/tdxdllfull/11.webp" alt="回测结果" width="1440" height="810" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/11.avif"><img src="img/tdxdllfull/11.webp" alt="回测结果" width="1440" height="810" loading="lazy" decoding="async"></picture>
                 <figcaption>回测结果</figcaption>
             </figure>
 
-            <h3>4. 如何安装</h3>
+            <h3 id="sec-install">4. 如何安装</h3>
             <ol class="steps">
                 <li>拷贝 <code>MooreCL.dll</code> 到通达信软件所在目录下的 <code>T0002\dlls</code> 子目录中；</li>
                 <li>绑定 <code>MooreCL.dll</code> 到 <strong>3 号 DLL</strong>（务必是 3 号，绑错号段公式无法取数）；</li>
                 <li>导入公式文件 <code>MOORECLZT.TN6</code>（原文图示为 <code>MECLZTZB.tn6</code>），主图指标选择导入的公式 <code>MECLZTZB</code>，即可在 K 线主图上显示线段与中枢。</li>
             </ol>
             <figure>
-                <img src="img/tdxdllfull/12.webp" alt="绑定MooreCL.dll到3号DLL" width="635" height="419" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/12.avif"><img src="img/tdxdllfull/12.webp" alt="绑定MooreCL.dll到3号DLL" width="635" height="419" loading="lazy" decoding="async"></picture>
                 <figcaption>绑定 MooreCL.dll 到 3 号 DLL</figcaption>
             </figure>
             <figure>
-                <img src="img/tdxdllfull/13.webp" alt="导入公式MECLZTZB.tn6" width="736" height="1001" loading="lazy" decoding="async">
+                <picture><source type="image/avif" srcset="img/tdxdllfull/13.avif"><img src="img/tdxdllfull/13.webp" alt="导入公式MECLZTZB.tn6" width="736" height="1001" loading="lazy" decoding="async"></picture>
                 <figcaption>导入公式 MECLZTZB.tn6</figcaption>
             </figure>
 
@@ -260,6 +285,10 @@
             <div class="note">
                 💡 本页内容整理自知乎专栏文章，版权归原作者 <strong>ZettaThings</strong> 所有；配图已转存至本站以便长期访问。<br>
                 原文地址：<a class="source" href="https://zhuanlan.zhihu.com/p/2033647654941480775" target="_blank" rel="noopener">摩尔缠论指标（通达信主图+DLL+引用指标+选股）---告别手工画线！</a>
+            </div>
+
+            <div class="note" style="margin-top: 1rem;">
+                🔗 相关页面：<a href="TDXDLL.html" style="color:#60a5fa;">通达信DLL辅助工具</a>（轻量版 MCC，仅显示 F30 线段）· <a href="index.html" style="color:#60a5fa;">网页版线段中枢</a>（免费在线查看，无需安装）
             </div>
 
             <div style="margin-top: 1.5rem; text-align: center;">

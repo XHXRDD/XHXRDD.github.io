@@ -252,6 +252,8 @@
       "description": "输入股票代码即可在线查看摩尔缠论 F30 线段、日线线段、走势分类中枢与终完美中枢，并提供通达信 DLL 指标与安装教程。"
     }
     </script>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f0f1a">
 </head>
 <body>
 <script src="assets/site-nav.js"></script>
@@ -282,6 +284,14 @@
 <div id="globalToast" class="toast-msg" style="opacity:0; visibility: hidden;"></div>
 
 <script src="assets/vendor/autoComplete.min.js"></script>
+    <div class="site-footer">
+        相关页面：
+        <a href="TDXDLLFull.html">通达信DLL完全体</a> ·
+        <a href="TDXDLL.html">通达信DLL辅助工具</a> ·
+        <a href="TDXExtraLink.html">外部链接</a> ·
+        <a href="whattodo.html">进阶路线</a>
+    </div>
+
 <script>
     (function() {
         // ----- DOM 元素 -----
@@ -485,7 +495,39 @@
             if (saveToHistory) {
                 addToHistory({ code: code, name: stockName || code });
             }
+            // 记住当前股票：刷新或重新打开时不再回到上证指数
+            rememberStock(code, stockName || '');
             return true;
+        }
+
+        // ----- 记住上次查看的股票（localStorage + URL 参数，便于刷新与分享） -----
+        const LAST_STOCK_KEY = 'last_stock';
+
+        function getInitialStock() {
+            const params = new URLSearchParams(location.search);
+            const fromUrl = (params.get('code') || '').trim();
+            if (/^\d{6}$/.test(fromUrl)) {
+                return { code: fromUrl, name: params.get('name') || '' };
+            }
+            try {
+                const saved = JSON.parse(localStorage.getItem(LAST_STOCK_KEY) || 'null');
+                if (saved && /^\d{6}$/.test(saved.code)) return saved;
+            } catch (e) {}
+            return null;
+        }
+
+        function rememberStock(code, name) {
+            try {
+                localStorage.setItem(LAST_STOCK_KEY, JSON.stringify({ code: code, name: name || '' }));
+            } catch (e) {}
+            if (location.protocol === 'file:') return;
+            try {
+                const u = new URL(location.href);
+                u.searchParams.set('code', code);
+                if (name) u.searchParams.set('name', name);
+                else u.searchParams.delete('name');
+                history.replaceState(null, '', u.href);
+            } catch (e) {}
         }
 
         // ----- 历史记录管理 (localStorage) -----
@@ -697,6 +739,12 @@
                     }
                 }
             });
+        }
+
+        // 恢复上次查看的股票（URL 参数优先，其次本地记忆，最后默认上证指数）
+        const initialStock = getInitialStock();
+        if (initialStock && initialStock.code && initialStock.code !== '999999') {
+            loadStockKLineInPlace(initialStock.code, initialStock.name, false);
         }
 
         // 初始时加载一次历史记录，并确保当前显示的股票也加入历史（上证指数）

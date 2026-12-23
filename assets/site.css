@@ -107,6 +107,28 @@ body {
 }
 .skip-link:focus { top: 0; }
 
+.site-footer a { color: #60a5fa; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* ---------- 移动端导航折叠 ---------- */
+.nav-more {
+    display: none;
+    background: none;
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    color: #cbd5ff;
+    font-size: 0.75rem;
+    padding: 0.18rem 0.6rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-family: inherit;
+}
+.nav-more:hover { color: #fff; border-color: #60a5fa; }
+@media (max-width: 640px) {
+    .nav-links .nav-extra { display: none; }
+    .nav-links.nav-expanded .nav-extra { display: inline-block; }
+    .nav-links .nav-more { display: inline-block; }
+}
+
 /* ---------- 页脚 ---------- */
 .site-footer {
     text-align: center;
